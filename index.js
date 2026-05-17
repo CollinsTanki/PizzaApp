@@ -26,3 +26,18 @@ function addNewPizza(pizzaobj) {
  * 4. returns  the new order object just incase we need it later.
  
  */
+function placeOrder(pizzaName) {
+  const selectedPizza = menu.find(pizzaobj => pizzaobj.name === pizzaName)
+  cashInRegister += selectedPizza.price
+  const newOrder = { pizza: selectedPizza, state: "ordered" }
+  orderQueue.push(newOrder)
+  return newOrder
+}
+
+/**
+ * Challenge: Write another utility function, completeOrder, that takes an orderId as a parameter and 
+ * finds the correct order in the orderQueue and marks its state as "completed" for good measure,
+ * and returns the found order from the function.
+ * 
+ * Note: you'll need to ensure that we are adding ID's to our order when we create new orders.You can use a global 'nextOrderId' variable and increment it every time a new order is created to simulate real ID's being managed by us in the database.
+ */
